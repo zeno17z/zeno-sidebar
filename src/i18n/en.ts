@@ -54,7 +54,7 @@ export const en: Messages = {
   cancel: "Cancel",
   paused: "Automatic sidebar control paused",
   resumed: "Automatic sidebar control resumed",
-  saveFailed: "Auto Hide Sidebars could not save its settings.",
+  saveFailed: "Zeno Sidebar could not save its settings.",
   issue: {
     structure: "Automatic control is unavailable because the native sidebar structure was not recognized.",
     geometry: "Automatic control is unavailable because the sidebar cannot be positioned over this layout.",

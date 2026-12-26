@@ -2,6 +2,7 @@ import { getLanguage, Notice, Plugin } from "obsidian";
 import { registerCommands } from "./commands";
 import { en, type Messages } from "./i18n/en";
 import { ja } from "./i18n/ja";
+import { zh } from "./i18n/zh";
 import { SidebarSettingTab } from "./settings";
 import { readSettings } from "./settings-data";
 import { SidebarController } from "./sidebar-controller";
@@ -22,7 +23,8 @@ export default class AutoHideSidebars extends Plugin {
     const raw: unknown = await this.loadData();
     if (this.unloaded) return;
     this.settings = readSettings(raw);
-    this.messages = getLanguage() === "ja" ? ja : en;
+    const language = getLanguage();
+    this.messages = language.startsWith("zh") ? zh : language === "ja" ? ja : en;
     this.tab = new SidebarSettingTab(this.app, this);
     this.addSettingTab(this.tab);
     registerCommands(this);
@@ -45,7 +47,7 @@ export default class AutoHideSidebars extends Plugin {
           if (this.compatibility[side] === issue) return;
           this.compatibility[side] = issue;
           this.tab?.refreshCompatibility(side);
-          if (issue && this.settings.debug) console.debug("[Auto Hide Sidebars]", side, issue);
+          if (issue && this.settings.debug) console.debug("[Zeno Sidebar]", side, issue);
         },
       });
       this.controller = controller;

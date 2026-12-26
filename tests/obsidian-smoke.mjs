@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { extendedSmoke } from "./obsidian-extended.mjs";
 
-const pluginId = "auto-hide-sidebars";
+const pluginId = "zeno-sidebar";
 const vault = resolve(".local-test/vault");
 const port = Number(process.env.AHS_DEBUG_PORT ?? 9247);
 const targets = await fetch(`http://127.0.0.1:${port}/json/list`).then(response => response.json());
@@ -210,6 +210,26 @@ try {
     await until(isOpen("left"), "Left edge did not reveal the dock");
     await observeFrames(() => mouse("mouseMoved", 500, y), reference, 38);
     await until(`!${isOpen("left")}`, "Left dock did not hide");
+  });
+
+  await report("title bar buttons inside the status bar do not push the overlays down", async () => {
+    await evaluate(`document.querySelector(".status-bar").createSpan({
+      cls: "titlebar-button", text: "path", attr: { id: "ahs-status-path" } });
+      app.workspace.trigger("resize")`);
+    try {
+      await delay(200);
+      const [top, height, bar] = await evaluate(`(() => {
+        const rect = ${dock("left")}.getBoundingClientRect();
+        return [rect.top, rect.height, document.querySelector(".status-bar").getBoundingClientRect().top];
+      })()`);
+      assert(Math.abs(top + height - bar) <= 1 && height > bar / 2, `Overlay spans ${top}–${top + height}, status bar at ${bar}`);
+      await mouse("mouseMoved", 1, y);
+      await until(isOpen("left"), "Left edge did not reveal the dock beside a status bar path");
+      await mouse("mouseMoved", 500, y);
+      await until(`!${isOpen("left")}`, "Left dock did not hide beside a status bar path");
+    } finally {
+      await evaluate('document.getElementById("ahs-status-path")?.remove()');
+    }
   });
 
   await report("dragleave keeps the dock open until the drag ends or pointer input resumes", async () => {

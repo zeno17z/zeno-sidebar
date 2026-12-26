@@ -25,7 +25,7 @@ export const ja: Messages = {
   cancel: "キャンセル",
   paused: "サイドバーの自動開閉を一時停止しました",
   resumed: "サイドバーの自動開閉を再開しました",
-  saveFailed: "Auto Hide Sidebars の設定を保存できませんでした。",
+  saveFailed: "Zeno Sidebar の設定を保存できませんでした。",
   issue: {
     structure: "標準のサイドバー構造を確認できないため、自動開閉を停止しています。",
     geometry: "現在のレイアウトにサイドバーを重ねられないため、自動開閉を停止しています。",

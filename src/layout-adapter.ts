@@ -247,7 +247,8 @@ export class LayoutAdapter {
       frame.push(rect);
       if (element.matches(".status-bar")) {
         bottom = Math.min(bottom, rect.top);
-      } else {
+      } else if (!element.closest(".status-bar")) {
+        // Quick Explorer 把路径条放进状态栏，每一段也带 titlebar-button；它们不是窗口顶边。
         top = Math.max(top, rect.bottom);
       }
     }

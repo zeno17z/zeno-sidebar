@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 
 export async function extendedSmoke({ evaluate, cdp, until, mouse, report, command, isOpen }) {
-  const plugin = 'app.plugins.getPlugin("auto-hide-sidebars")';
+  const plugin = 'app.plugins.getPlugin("zeno-sidebar")';
   const left = isOpen("left");
   const right = isOpen("right");
   const y = 190;
@@ -11,7 +11,7 @@ export async function extendedSmoke({ evaluate, cdp, until, mouse, report, comma
   const expectWidth = (actual, expected) => assert(Math.abs(actual - expected) <= 1, `${actual} instead of ${expected} CSS px`);
   const settings = (side, values) => evaluate(`${plugin}.setSide(${JSON.stringify(side)},${JSON.stringify(values)})`);
 
-  await evaluate('app.customCss.setTheme(""); app.plugins.enablePlugin("auto-hide-sidebars")');
+  await evaluate('app.customCss.setTheme(""); app.plugins.enablePlugin("zeno-sidebar")');
   await until('document.querySelectorAll(".ahs-overlay").length === 2', "Extended tests require both overlays");
   await command("unpin-both-sidebars");
   try {
@@ -202,6 +202,6 @@ export async function extendedSmoke({ evaluate, cdp, until, mouse, report, comma
     });
     await verifyPopout();
   } finally {
-    await evaluate('app.plugins.disablePlugin("auto-hide-sidebars")');
+    await evaluate('app.plugins.disablePlugin("zeno-sidebar")');
   }
 }

@@ -307,7 +307,7 @@ export class SidebarController {
     this.adapter.updateToggle(side, visible, this.hooks.toggleLabel(side, visible));
     this.size();
     view.overlay.applyTarget(visible, duration);
-    if (this.settings.debug) console.debug("[Auto Hide Sidebars]", side, view.state.visibility);
+    if (this.settings.debug) console.debug("[Zeno Sidebar]", side, view.state.visibility);
   }
 
   private size(): void {

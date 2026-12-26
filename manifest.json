@@ -1,9 +1,10 @@
 {
-  "id": "auto-hide-sidebars",
-  "name": "Auto Hide Sidebars",
-  "version": "0.1.1",
+  "id": "zeno-sidebar",
+  "name": "Zeno Sidebar",
+  "version": "1.0.0",
   "minAppVersion": "1.15.1",
-  "description": "Reveal the native sidebars at the window edges without resizing notes.",
-  "author": "Auto Hide Sidebars contributors",
+  "description": "鼠标靠近窗口边缘时，让左右侧栏浮在正文上面弹出来，移开就收回去，不挤动正文。",
+  "author": "zeno17z",
+  "authorUrl": "https://github.com/zeno17z/zeno-sidebar",
   "isDesktopOnly": true
 }
